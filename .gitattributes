@@ -1,0 +1,5 @@
+# Keep Linux line endings for scripts even if the repo is edited on Windows
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pgm binary

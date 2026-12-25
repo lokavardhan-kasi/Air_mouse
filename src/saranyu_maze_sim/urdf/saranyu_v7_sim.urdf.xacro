@@ -1,0 +1,204 @@
+<?xml version="1.0"?>
+<!--
+  Saranyu V7 for Gazebo Harmonic path-planning tests.
+
+  The airframe itself (links, masses, inertias, rotor positions) is included unchanged
+  from urdf/<description_file> in THIS package (a copy of
+  saranyu_v7_description/urdf/saranyu_v7_gazebo.urdf), so the simulation is one folder.
+  This file only adds what the simulator needs:
+    * laser link + simulated RPLIDAR A1M8 (frame "laser", topic /scan, range lidar_range = 6 m)
+    * IMU on base_link (topic /imu)
+    * 4 x MulticopterMotorModel + MulticopterVelocityControl (takes a body-frame Twist)
+    * OdometryPublisher (ground-truth odom -> base_link) and JointStatePublisher
+
+  description_file:
+    saranyu_v7_gazebo.urdf  (default) primitive visuals, works without meshes
+-->
+<robot name="saranyu_v7" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="description_file" default="saranyu_v7_gazebo.urdf"/>
+  <xacro:arg name="lidar_z" default="0.10"/>
+  <xacro:arg name="lidar_range" default="6.0"/>
+
+  <xacro:include filename="$(find saranyu_maze_sim)/urdf/$(arg description_file)"/>
+
+  <!-- ===================== Motor / propeller model ===================== -->
+  <!-- Thrust per rotor = motor_constant * w^2. With w_max = 1100 rad/s this gives
+       ~23 N per rotor (~92 N total) for a ~4.7 kg vehicle, i.e. thrust/weight ~2.
+       Re-tune these when the real battery/electronics mass is added to the URDF. -->
+  <xacro:property name="motor_constant" value="1.9e-05"/>
+  <xacro:property name="moment_constant" value="0.016"/>
+  <xacro:property name="max_rot_velocity" value="1100.0"/>
+
+  <!-- ===================== Simulated RPLIDAR A1M8 ===================== -->
+  <material name="lidar_black">
+    <color rgba="0.05 0.05 0.05 1"/>
+  </material>
+
+  <!-- RPLIDAR A1M8: 170 g. The inertial is needed because the joint below is kept as a
+       real joint in Gazebo (preserveFixedJoint), so "laser" stays its own link. -->
+  <link name="laser">
+    <visual>
+      <geometry><cylinder radius="0.035" length="0.04"/></geometry>
+      <material name="lidar_black"/>
+    </visual>
+    <inertial>
+      <mass value="0.17"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="0 0 $(arg lidar_z)" rpy="0 0 0"/>
+  </joint>
+  <!-- Keep "laser" as a separate link in Gazebo instead of merging it into base_link,
+       so the sensor's Gazebo path is saranyu::laser::rplidar_a1 -->
+  <gazebo reference="laser_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+
+  <gazebo reference="laser">
+    <!-- gz_frame_id only names the frame inside Gazebo's own scan message. (Gazebo
+         Harmonic's "Visualize lidar" panel finds the sensor by its TOPIC, not by this
+         name; the launch file opens the Gazebo window after the drone is spawned so
+         the panel can find it.) ROS sees frame "laser": scan_filter.py sets it. -->
+    <sensor name="rplidar_a1" type="gpu_lidar">
+      <gz_frame_id>saranyu::laser::rplidar_a1</gz_frame_id>
+      <topic>scan</topic>
+      <update_rate>8</update_rate>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.15</min>
+          <max>$(arg lidar_range)</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+  <!-- ===================== IMU ===================== -->
+  <gazebo reference="base_link">
+    <sensor name="imu_sensor" type="imu">
+      <gz_frame_id>base_link</gz_frame_id>
+      <topic>imu</topic>
+      <update_rate>100</update_rate>
+      <always_on>true</always_on>
+    </sensor>
+  </gazebo>
+
+  <!-- ===================== Flight model ===================== -->
+  <!-- Rotor layout (REP-103, x forward, y left), ArduPilot quad-X spin directions:
+         rotor_3 front-right CCW   rotor_4 front-left CW
+         rotor_1 rear-left   CCW   rotor_2 rear-right CW -->
+  <xacro:macro name="motor_model" params="rotor number direction">
+    <gazebo>
+      <plugin filename="gz-sim-multicopter-motor-model-system"
+              name="gz::sim::systems::MulticopterMotorModel">
+        <robotNamespace>saranyu</robotNamespace>
+        <jointName>${rotor}_joint</jointName>
+        <linkName>${rotor}</linkName>
+        <turningDirection>${direction}</turningDirection>
+        <timeConstantUp>0.0125</timeConstantUp>
+        <timeConstantDown>0.025</timeConstantDown>
+        <maxRotVelocity>${max_rot_velocity}</maxRotVelocity>
+        <motorConstant>${motor_constant}</motorConstant>
+        <momentConstant>${moment_constant}</momentConstant>
+        <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
+        <motorNumber>${number}</motorNumber>
+        <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+        <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+        <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+        <motorType>velocity</motorType>
+      </plugin>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:motor_model rotor="rotor_1" number="0" direction="ccw"/>
+  <xacro:motor_model rotor="rotor_2" number="1" direction="cw"/>
+  <xacro:motor_model rotor="rotor_3" number="2" direction="ccw"/>
+  <xacro:motor_model rotor="rotor_4" number="3" direction="cw"/>
+
+  <!-- Velocity controller: input is geometry_msgs/Twist in the body (heading) frame:
+       linear.x/y/z in m/s, angular.z yaw rate in rad/s.
+       Gains are the gz X3 example gains rescaled by Saranyu's inertia. -->
+  <gazebo>
+    <plugin filename="gz-sim-multicopter-control-system"
+            name="gz::sim::systems::MulticopterVelocityControl">
+      <robotNamespace>saranyu</robotNamespace>
+      <commandSubTopic>gazebo/command/twist</commandSubTopic>
+      <enableSubTopic>enable</enableSubTopic>
+      <motorControlPubTopic>gazebo/command/motor_speed</motorControlPubTopic>
+      <comLinkName>base_link</comLinkName>
+      <velocityGain>2.7 2.7 2.7</velocityGain>
+      <attitudeGain>3.0 3.0 0.15</attitudeGain>
+      <angularRateGain>0.55 0.55 0.18</angularRateGain>
+      <!-- 1 m/s^2 keeps the airframe within ~6 deg of level while accelerating or
+           braking, so the 2D LiDAR plane stays near horizontal (at 11 deg it hits the
+           floor 5.5 m away). scan_filter.py removes any floor hits that remain. -->
+      <maximumLinearAcceleration>1 1 2</maximumLinearAcceleration>
+      <maximumLinearVelocity>2.0 2.0 1.0</maximumLinearVelocity>
+      <maximumAngularVelocity>0 0 1.5</maximumAngularVelocity>
+      <rotorConfiguration>
+        <rotor>
+          <jointName>rotor_1_joint</jointName>
+          <forceConstant>${motor_constant}</forceConstant>
+          <momentConstant>${moment_constant}</momentConstant>
+          <direction>1</direction>
+        </rotor>
+        <rotor>
+          <jointName>rotor_2_joint</jointName>
+          <forceConstant>${motor_constant}</forceConstant>
+          <momentConstant>${moment_constant}</momentConstant>
+          <direction>-1</direction>
+        </rotor>
+        <rotor>
+          <jointName>rotor_3_joint</jointName>
+          <forceConstant>${motor_constant}</forceConstant>
+          <momentConstant>${moment_constant}</momentConstant>
+          <direction>1</direction>
+        </rotor>
+        <rotor>
+          <jointName>rotor_4_joint</jointName>
+          <forceConstant>${motor_constant}</forceConstant>
+          <momentConstant>${moment_constant}</momentConstant>
+          <direction>-1</direction>
+        </rotor>
+      </rotorConfiguration>
+    </plugin>
+  </gazebo>
+
+  <!-- Ground-truth odometry in the world frame: odom (== map) -> base_link -->
+  <gazebo>
+    <plugin filename="gz-sim-odometry-publisher-system"
+            name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <dimensions>3</dimensions>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>/model/saranyu/odometry</odom_topic>
+      <tf_topic>/model/saranyu/tf</tf_topic>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher"/>
+  </gazebo>
+
+</robot>

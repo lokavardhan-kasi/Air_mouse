@@ -1,0 +1,179 @@
+# saranyu_maze_sim RViz layout (arena-centred). Grid = 1 m arena boxes A1..O15.
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+- Class: rviz_common/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid (1 m arena boxes)
+    Enabled: true
+    Cell Size: 1
+    Plane Cell Count: 15
+    Offset:
+      X: 7.5
+      Y: 7.5
+      Z: 0
+    Reference Frame: map
+    Color: 200; 200; 210
+    Alpha: 0.5
+    Line Style:
+      Value: Lines
+      Line Width: 0.03
+  - Class: rviz_default_plugins/Map
+    Name: SLAM map
+    Enabled: true
+    Topic:
+      Value: /map
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Color Scheme: map
+    Alpha: 0.8
+    Draw Behind: true
+  - Class: rviz_default_plugins/Map
+    Name: Cost map (whole)
+    Enabled: false
+    Topic:
+      Value: /saranyu/costmap
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Color Scheme: costmap
+    Alpha: 0.7
+  - Class: rviz_default_plugins/Map
+    Name: Cost map (around drone)
+    Enabled: true
+    Topic:
+      Value: /saranyu/local_costmap
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+    Color Scheme: costmap
+    Alpha: 0.75
+  - Class: rviz_default_plugins/Map
+    Name: Arena grid boxes
+    Enabled: true
+    Topic:
+      Value: /saranyu/arena_grid
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Color Scheme: costmap
+    Alpha: 0.35
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Arena box labels
+    Enabled: true
+    Topic:
+      Value: /saranyu/arena_labels
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Virtual fence
+    Enabled: true
+    Topic:
+      Value: /saranyu/fence_markers
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Exploration (frontiers, target, home)
+    Enabled: true
+    Topic:
+      Value: /saranyu/frontiers
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+  - Class: rviz_default_plugins/Path
+    Name: Planned path (raw)
+    Enabled: true
+    Topic:
+      Value: /saranyu/path_raw
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Color: 150; 150; 150
+    Line Style:
+      Value: Lines
+      Line Width: 0.03
+    Alpha: 0.8
+    Buffer Length: 1
+  - Class: rviz_default_plugins/Path
+    Name: Path being flown
+    Enabled: true
+    Topic:
+      Value: /saranyu/path
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Color: 30; 220; 90
+    Line Style:
+      Value: Billboards
+      Line Width: 0.05
+    Alpha: 1
+    Buffer Length: 1
+  - Class: rviz_default_plugins/RobotModel
+    Name: Saranyu
+    Enabled: true
+    Description Source: Topic
+    Description Topic:
+      Value: /robot_description
+      Durability Policy: Transient Local
+    Visual Enabled: true
+    Collision Enabled: false
+  - Class: rviz_default_plugins/LaserScan
+    Name: LaserScan
+    Enabled: true
+    Topic:
+      Value: /scan
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+    Style: Points
+    Size (Pixels): 3
+    Color Transformer: FlatColor
+    Color: 255; 40; 40
+  - Class: rviz_default_plugins/TF
+    Name: TF
+    Enabled: false
+    Show Names: false
+    Marker Scale: 0.5
+  Global Options:
+    Fixed Frame: map
+    Background Color: 48; 48; 48
+    Frame Rate: 30
+  Tools:
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/SetGoal
+    Topic:
+      Value: /goal_pose
+  - Class: rviz_default_plugins/PublishPoint
+    Topic:
+      Value: /clicked_point
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Scale: 48
+      X: 7.5
+      Y: 7.0
+      Angle: 0
+      Target Frame: <Fixed Frame>
+Window Geometry:
+  Width: 1500
+  Height: 950

@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+# =============================================================================
+#  simdrone - Saranyu V7 autonomous maze mission (Team Saranyu, NIDAR 2026)
+#
+#  Starts Gazebo (arena world), SLAM Toolbox, RViz and the mission: take-off from
+#  the launch pad, frontier exploration of all 225 grid boxes, A* shortest path
+#  home, landing. A second window shows the mission monitor.
+#
+#    simdrone                     the standard run (as tested on 13 Dec 2026)
+#    simdrone <launch args>       e.g.  simdrone path_algo:=my_planner
+#    simdrone --save-map NAME     save the live SLAM map to maps/NAME.png/.yaml
+#    simdrone --monitor           open only the mission monitor
+#    simdrone --rebuild           rebuild the package, then run
+#    simdrone --check             check that ROS 2 / Gazebo packages are installed
+#    simdrone --help
+#
+#  Everything it uses is in this folder (see README.md). The first run builds the
+#  package into build/ and install/ here (about half a minute).
+# =============================================================================
+
+SIM_HOME="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+ROS_SETUP=/opt/ros/jazzy/setup.bash
+STAMP="$SIM_HOME/install/.simdrone_built"
+
+say() { printf '\033[1;36m[simdrone]\033[0m %s\n' "$*"; }
+die() { printf '\033[1;31m[simdrone]\033[0m %s\n' "$*" >&2; exit 1; }
+
+usage() { sed -n '2,20p' "$SIM_HOME/simdrone" | sed 's/^# \{0,1\}//'; }
+
+# Drop every colcon workspace (…/install/…) from a ':' list, e.g. ~/ros2_ws.
+strip_workspaces() { printf '%s' "$1" | tr ':' '\n' | grep -v -e '/install/' -e '/install$' | paste -sd: -; }
+
+ros_env() {
+  # Only ROS 2 Jazzy + this folder, whatever ~/.bashrc has sourced before.
+  # (~/ros2_ws has its own saranyu_maze_sim; it must not be mixed in.)
+  [ -f "$ROS_SETUP" ] || die "ROS 2 Jazzy not found ($ROS_SETUP)."
+  unset AMENT_PREFIX_PATH CMAKE_PREFIX_PATH COLCON_PREFIX_PATH ROS_PACKAGE_PATH PYTHONPATH \
+        GZ_SIM_RESOURCE_PATH GZ_SIM_SYSTEM_PLUGIN_PATH IGN_GAZEBO_RESOURCE_PATH
+  LD_LIBRARY_PATH="$(strip_workspaces "${LD_LIBRARY_PATH:-}")"; export LD_LIBRARY_PATH
+  PATH="$(strip_workspaces "$PATH")"; export PATH
+  # shellcheck disable=SC1090
+  source "$ROS_SETUP"
+}
+
+APT_PACKAGES="ros-jazzy-ros-gz ros-jazzy-slam-toolbox ros-jazzy-xacro ros-jazzy-robot-state-publisher \
+ros-jazzy-rviz2 ros-jazzy-nav2-map-server ros-jazzy-tf2-ros-py python3-colcon-common-extensions python3-numpy"
+
+check_deps() {
+  # Everything the simulation needs besides this folder. Prints the apt command if anything is missing.
+  local missing=() p
+  for p in ros_gz_sim ros_gz_bridge slam_toolbox xacro robot_state_publisher rviz2 nav2_map_server tf2_ros_py; do
+    ros2 pkg prefix "$p" >/dev/null 2>&1 || missing+=("$p")
+  done
+  command -v colcon >/dev/null 2>&1 || missing+=("colcon")
+  python3 -c "import numpy" >/dev/null 2>&1 || missing+=("python3-numpy")
+  if [ ${#missing[@]} -gt 0 ]; then
+    printf '\033[1;31m[simdrone]\033[0m Missing: %s\n' "${missing[*]}" >&2
+    echo "           Install with:  sudo apt install $APT_PACKAGES" >&2
+    return 1
+  fi
+  say "All required ROS 2 Jazzy / Gazebo Harmonic packages are installed."
+}
+
+needs_build() {
+  [ -f "$STAMP" ] || return 0
+  [ -n "$(find "$SIM_HOME/src" -newer "$STAMP" -print -quit)" ]
+}
+
+build() {
+  say "Building the simulation package (first run, or files in src/ changed) ..."
+  command -v colcon >/dev/null 2>&1 || die "colcon not found: sudo apt install python3-colcon-common-extensions"
+  ( cd "$SIM_HOME" && colcon --log-base /dev/null build --base-paths src \
+        --build-base build --install-base install ) || die "Build failed (see the messages above)."
+  touch "$STAMP"
+}
+
+use_install() {
+  # shellcheck disable=SC1091
+  source "$SIM_HOME/install/setup.bash"
+}
+
+open_monitor() {
+  local cmd="bash '$SIM_HOME/simdrone' --monitor"
+  if command -v gnome-terminal >/dev/null 2>&1; then
+    gnome-terminal --title="Saranyu mission monitor" -- bash -c "$cmd" >/dev/null 2>&1 &
+  elif command -v x-terminal-emulator >/dev/null 2>&1; then
+    x-terminal-emulator -e bash -c "$cmd" >/dev/null 2>&1 &
+  else
+    say "Open a second terminal and run:  simdrone --monitor"
+  fi
+}
+
+stop_everything() {
+  pkill -f "mission_monitor.py" 2>/dev/null
+  if pgrep -f "gz sim" >/dev/null 2>&1; then
+    pkill -INT -f "gz sim" 2>/dev/null; sleep 2; pkill -KILL -f "gz sim" 2>/dev/null
+  fi
+}
+
+case "${1:-}" in
+  -h|--help)
+    usage; exit 0 ;;
+  --monitor)
+    ros_env; use_install
+    ros2 run saranyu_maze_sim mission_monitor.py || { echo "Monitor stopped."; sleep 15; }
+    exit 0 ;;
+  --save-map)
+    name="${2:-map_$(date +%Y-%m-%d_%H-%M-%S)}"
+    ros_env; use_install
+    say "Saving the live map to $SIM_HOME/maps/$name.png / .yaml (the simulation must be running)"
+    ros2 run nav2_map_server map_saver_cli -f "$SIM_HOME/maps/$name" --fmt png \
+        --ros-args -p use_sim_time:=true -p save_map_timeout:=10.0
+    exit $? ;;
+  --check)
+    ros_env; check_deps; exit $? ;;
+  --build)
+    ros_env; check_deps || exit 1; build; exit 0 ;;
+  --rebuild)
+    shift; ros_env; build ;;
+  *)
+    ros_env
+    if needs_build; then check_deps || exit 1; build; fi ;;
+esac
+
+use_install
+say "World: arena (15 x 15 m)   Algorithms: $SIM_HOME/algorithms"
+say "Stop with Ctrl+C in this window."
+open_monitor
+trap 'true' INT TERM          # let ros2 launch shut down cleanly, then tidy up below
+ros2 launch saranyu_maze_sim maze_sim.launch.py autostart:=true \
+    algo_dir:="$SIM_HOME/algorithms" "$@"
+say "Stopping Gazebo and the monitor ..."
+stop_everything
+say "Done."

@@ -1,0 +1,681 @@
+<?xml version="1.0" ?>
+<!--
+  Small-scale maze from engcang/gazebo_maps (small_maze/smaze2d), converted for
+  Gazebo Harmonic (gz-sim 8). The 37 wall placements are copied 1:1 from the
+  original smaze2d/model.sdf; Ogre-1 material scripts were replaced with a PBR
+  albedo map so the model loads without the Gazebo Classic material system.
+  Footprint: x 0..24 m, y 0..28 m. Walls: 0.4 m thick, 5 m tall.
+-->
+<sdf version="1.9">
+  <model name="small_maze">
+    <static>true</static>
+    <link name="walls">
+      <collision name="w1_collision">
+        <pose>0 4 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w1_visual">
+        <pose>0 4 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w2_collision">
+        <pose>0 12 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w2_visual">
+        <pose>0 12 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w3_collision">
+        <pose>0 20 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w3_visual">
+        <pose>0 20 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w4_collision">
+        <pose>0 26 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w4_visual">
+        <pose>0 26 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w5_collision">
+        <pose>24 4 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w5_visual">
+        <pose>24 4 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w6_collision">
+        <pose>24 12 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w6_visual">
+        <pose>24 12 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w7_collision">
+        <pose>24 20 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w7_visual">
+        <pose>24 20 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w8_collision">
+        <pose>24 26 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w8_visual">
+        <pose>24 26 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w11_collision">
+        <pose>4 0 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w11_visual">
+        <pose>4 0 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w12_collision">
+        <pose>12 0 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w12_visual">
+        <pose>12 0 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w13_collision">
+        <pose>20 0 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w13_visual">
+        <pose>20 0 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w14_collision">
+        <pose>4 28 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w14_visual">
+        <pose>4 28 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w15_collision">
+        <pose>12 28 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w15_visual">
+        <pose>12 28 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w16_collision">
+        <pose>20 28 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w16_visual">
+        <pose>20 28 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w17_collision">
+        <pose>10 24 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w17_visual">
+        <pose>10 24 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w18_collision">
+        <pose>10 12 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w18_visual">
+        <pose>10 12 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w19_collision">
+        <pose>8 8 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w19_visual">
+        <pose>8 8 2.5 0 0 0</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w20_collision">
+        <pose>5 4 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w20_visual">
+        <pose>5 4 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w21_collision">
+        <pose>17 8 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w21_visual">
+        <pose>17 8 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w22_collision">
+        <pose>20 12 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w22_visual">
+        <pose>20 12 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="w23_collision">
+        <pose>16 24 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="w23_visual">
+        <pose>16 24 2.5 0 0 1.5708</pose>
+        <geometry><box><size>8 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="s1_collision">
+        <pose>20 22 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="s1_visual">
+        <pose>20 22 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="s2_collision">
+        <pose>16 14 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="s2_visual">
+        <pose>16 14 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="s3_collision">
+        <pose>16 6 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="s3_visual">
+        <pose>16 6 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="s4_collision">
+        <pose>20 2 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="s4_visual">
+        <pose>20 2 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="s5_collision">
+        <pose>12 2 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="s5_visual">
+        <pose>12 2 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="s6_collision">
+        <pose>7 6 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="s6_visual">
+        <pose>7 6 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="s7_collision">
+        <pose>4 14 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="s7_visual">
+        <pose>4 14 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="s8_collision">
+        <pose>8 18 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="s8_visual">
+        <pose>8 18 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="s9_collision">
+        <pose>4 22 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="s9_visual">
+        <pose>4 22 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="s10_collision">
+        <pose>12 14 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="s10_visual">
+        <pose>12 14 2.5 0 0 1.5708</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="v1_collision">
+        <pose>2 12 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="v1_visual">
+        <pose>2 12 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="v2_collision">
+        <pose>2 20 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="v2_visual">
+        <pose>2 20 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="v3_collision">
+        <pose>6 16 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="v3_visual">
+        <pose>6 16 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="v4_collision">
+        <pose>10 20 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="v4_visual">
+        <pose>10 20 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="v5_collision">
+        <pose>18 16 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="v5_visual">
+        <pose>18 16 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="v6_collision">
+        <pose>18 20 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+      </collision>
+      <visual name="v6_visual">
+        <pose>18 20 2.5 0 0 0</pose>
+        <geometry><box><size>4 0.4 5</size></box></geometry>
+        <material>
+          <ambient>0.22 0.36 0.18 1</ambient>
+          <diffuse>0.30 0.48 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>materials/textures/bush.jpg</albedo_map>
+            <metalness>0.0</metalness>
+            <roughness>0.9</roughness>
+          </metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
